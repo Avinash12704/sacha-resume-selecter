@@ -404,14 +404,22 @@ export default function JobDetails({ job, onClose }: Omit<JobDetailsProps, 'onUp
     // Style the header row
     const headerRow = worksheet.getRow(1);
     headerRow.eachCell((cell) => {
+      cell.font = { bold: true };
+      cell.border = {
+        top: { style: 'thin' },
+        left: { style: 'thin' },
+        bottom: { style: 'thin' },
+        right: { style: 'thin' }
+      };
+    });
+
+    // Style the first column (Candidate Name) to be green
+    const firstCol = worksheet.getColumn('candidate_name');
+    firstCol.eachCell((cell) => {
       cell.fill = {
         type: 'pattern',
         pattern: 'solid',
-        fgColor: { argb: 'FF4CAF50' } // Medium green (darker than light green)
-      };
-      cell.font = {
-        bold: true,
-        color: { argb: 'FFFFFFFF' } // White text for better contrast on darker green
+        fgColor: { argb: 'FF90EE90' } // Light green
       };
       cell.border = {
         top: { style: 'thin' },
